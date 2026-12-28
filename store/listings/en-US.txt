@@ -1,0 +1,15 @@
+Latest version 0.17.0.0 | Sync your TV with the Windows display.
+
+Put your TV on standby when Windows turns off the display and wake it with your PC.
+
+How to use
+1. Find and select a compatible TV on the same network.
+2. Start pairing. Keep the code visible on the TV and type all six characters on your PC keyboard.
+3. Choose which TVs to sync, set the power triggers and delay, then save.
+
+Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
+
+Wake support depends on the TV model and its network settings in standby.
+
+Latest version 0.17.0.0
+Nine interface languages, a revised sync panel and an updated About screen.

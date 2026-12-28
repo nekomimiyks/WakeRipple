@@ -1,0 +1,15 @@
+Versão mais recente 0.17.0.0 | A TV entra em espera e é reativada junto com a tela do PC.
+
+A TV entra em espera e é reativada junto com a tela do PC.
+
+Como usar
+1. Busque e selecione uma TV compatível na mesma rede.
+2. Inicie o pareamento. Deixe o código visível na TV e digite os seis caracteres no teclado do PC.
+3. Escolha as TVs, ajuste os eventos de energia e o tempo de espera e salve.
+
+Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
+
+A ativação depende do modelo e das configurações de rede em espera.
+
+Versão mais recente 0.17.0.0
+Nove idiomas e novas telas de sincronização e informações da versão.
