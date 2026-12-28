@@ -1,14 +1,18 @@
-﻿$ErrorActionPreference = 'Stop'
+$ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 Add-Type -AssemblyName System.Drawing
 $source = [Drawing.Image]::FromFile("$PSScriptRoot\WakeRipple.png")
 $sizes = 16,20,24,32,40,48,64,96,128,256
-$out = [IO.BinaryWriter]::new([IO.File]::Create("$PSScriptRoot\WakeRipple.ico"))
+$out = $iconStream = $null
 try {
+    $iconStream = [IO.File]::Create("$PSScriptRoot\WakeRipple.ico")
+    $out = [IO.BinaryWriter]::new($iconStream)
     $out.Write([int]65536)
     $out.Write([int16]$sizes.Count)
     $offset = 6 + 16 * $sizes.Count
     foreach ($size in $sizes) {
+        $bitmap = $graphics = $stream = $null
+        try {
         $bitmap = [Drawing.Bitmap]::new($size,$size)
         $graphics = [Drawing.Graphics]::FromImage($bitmap)
         $graphics.InterpolationMode = 'HighQualityBicubic'
@@ -29,13 +33,16 @@ try {
         $out.Write($stream.ToArray())
         $offset += $stream.Length
         $out.BaseStream.Position = $pos
-        $graphics.Dispose()
-        $bitmap.Dispose()
-        $stream.Dispose()
+        } finally {
+            if ($graphics) { $graphics.Dispose() }
+            if ($bitmap) { $bitmap.Dispose() }
+            if ($stream) { $stream.Dispose() }
+        }
     }
 } finally {
-    $out.Dispose()
-    $source.Dispose()
+    try {
+        if ($out) { $out.Dispose() } elseif ($iconStream) { $iconStream.Dispose() }
+    } finally { $source.Dispose() }
 }
-& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /codepage:65001 /r:System.Security.dll /win32icon:WakeRipple.ico /out:WakeRipple17.exe /resource:Translations.txt,translations /resource:hero.png,hero /resource:radar.png,radar /resource:WakeRipple.png,logo Sync.cs Discovery.cs Interface.cs Names.cs Devices.cs Language.cs
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /codepage:65001 /r:System.Security.dll /win32icon:WakeRipple.ico /out:WakeRipple21.exe /resource:Translations.txt,translations /resource:hero.png,hero /resource:radar.png,radar /resource:WakeRipple.png,logo Sync.cs Discovery.cs Interface.cs Names.cs Devices.cs Language.cs
 if ($LASTEXITCODE) { throw 'Build failed' }

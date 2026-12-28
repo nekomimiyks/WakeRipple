@@ -1,8 +1,5 @@
-﻿using System;
-using System.IO;
-using Microsoft.Win32;
+using System;
 #if STORE_BUILD
-using System.Runtime.InteropServices;
 using System.Threading.Tasks;
 using Windows.ApplicationModel;
 using Windows.Foundation;
@@ -12,25 +9,8 @@ namespace WakeRipple
 {
     internal static class StartupRegistration
     {
-        internal const string Argument = "/boot";
-        private const string ValueName = "WakeRipple";
-        private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
-
 #if STORE_BUILD
         private const string StartupTaskId = "WakeRippleStartup";
-
-        [DllImport("kernel32.dll")]
-        private static extern int GetCurrentPackageFullName(ref uint length, IntPtr name);
-
-        internal static bool HasPackageIdentity
-        {
-            get
-            {
-                const int insufficientBuffer = 122;
-                uint length = 0;
-                return GetCurrentPackageFullName(ref length, IntPtr.Zero) == insufficientBuffer;
-            }
-        }
 
         internal static async Task<bool> IsPackageStartupEnabledAsync()
         {
@@ -65,39 +45,5 @@ namespace WakeRipple
         }
 #endif
 
-        internal static bool IsEnabled()
-        {
-            using (var key = Registry.CurrentUser.OpenSubKey(RunKey))
-                return key != null && !string.IsNullOrEmpty(key.GetValue(ValueName, null) as string);
-        }
-
-        internal static void SetEnabled(bool enabled, string executablePath)
-        {
-            using (var key = enabled ? Registry.CurrentUser.CreateSubKey(RunKey) : Registry.CurrentUser.OpenSubKey(RunKey, true))
-            {
-                if (key == null)
-                {
-                    if (enabled) throw new UnauthorizedAccessException();
-                    return;
-                }
-                WriteEntry(key, enabled, executablePath);
-            }
-        }
-
-        private static void WriteEntry(RegistryKey key, bool enabled, string executablePath)
-        {
-            if (enabled)
-            {
-                string command = Command(executablePath);
-                if (command.Length > 260) throw new IOException();
-                key.SetValue(ValueName, command, RegistryValueKind.String);
-            }
-            else key.DeleteValue(ValueName, false);
-        }
-
-        internal static string Command(string executablePath)
-        {
-            return "\"" + executablePath + "\" " + Argument;
-        }
     }
 }

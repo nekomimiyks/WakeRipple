@@ -8,7 +8,7 @@ A TV entra em espera e é reativada junto com a tela do PC.
 
 ## Instalação
 
-GitHub Releases → `WakeRipple-0.17.0-Setup.exe`
+[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -20,10 +20,12 @@ A ativação depende do modelo e das configurações de rede em espera.
 2. Inicie o pareamento. Deixe o código visível na TV e digite os seis caracteres no teclado do PC.
 3. Escolha as TVs, ajuste os eventos de energia e o tempo de espera e salve.
 
+Pausar a sincronização automática não interrompe os comandos manuais nem o teste de reativação de 30 segundos.
+
 ![Como usar](devices.png)
 
 ![WakeRipple](sync.png)
 
-## Versão mais recente 0.17.0
+## Versão mais recente 0.21.0
 
-Nove idiomas e novas telas de sincronização e informações da versão.
+Melhoramos a sincronização ao reativar o PC e a reconexão quando várias TVs mudam de endereço IP. Se as configurações forem danificadas, o WakeRipple tentará restaurá-las a partir de um backup.

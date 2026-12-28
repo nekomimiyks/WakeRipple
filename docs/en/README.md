@@ -8,7 +8,7 @@ Put your TV on standby when Windows turns off the display and wake it with your 
 
 ## Get the app
 
-GitHub Releases → `WakeRipple-0.17.0-Setup.exe`
+[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -20,10 +20,12 @@ Wake support depends on the TV model and its network settings in standby.
 2. Start pairing. Keep the code visible on the TV and type all six characters on your PC keyboard.
 3. Choose which TVs to sync, set the power triggers and delay, then save.
 
+Pausing automatic sync leaves manual power commands and the 30-second wake test running.
+
 ![How to use](devices.png)
 
 ![WakeRipple](sync.png)
 
-## Latest version 0.17.0
+## Latest version 0.21.0
 
-Nine interface languages, a revised sync panel and an updated About screen.
+Improved power sync after sleep and reconnection when multiple TVs change IP addresses. WakeRipple now tries to restore damaged settings from a backup.

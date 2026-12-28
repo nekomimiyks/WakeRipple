@@ -1,7 +1,7 @@
-﻿[Setup]
+[Setup]
 AppId={{ec494224-6ff7-4f19-aa82-15b7db5119b8}
 AppName=WakeRipple
-AppVersion=0.17.0
+AppVersion=0.21.0
 AppPublisher=nekomimiyks
 DefaultDirName={localappdata}\Programs\WakeRipple
 DefaultGroupName=WakeRipple
@@ -15,7 +15,7 @@ CloseApplications=no
 UninstallDisplayIcon={app}\WakeRipple.exe
 SetupIconFile=..\WakeRipple.ico
 OutputDir=..\dist
-OutputBaseFilename=WakeRipple-0.17.0-Setup
+OutputBaseFilename=WakeRipple-0.21.0-Setup
 WizardStyle=modern
 Compression=lzma2
 SolidCompression=yes
@@ -41,20 +41,24 @@ german.LaunchQuestion=Möchten Sie WakeRipple jetzt starten?
 french.LaunchQuestion=Voulez-vous lancer WakeRipple maintenant ?
 spanish.LaunchQuestion=¿Quieres iniciar WakeRipple ahora?
 brazilian.LaunchQuestion=Deseja iniciar o WakeRipple agora?
-english.LaunchFailed=Could not start WakeRipple. Open it from the Start menu.
-japanese.LaunchFailed=WakeRippleを起動できませんでした。スタートメニューから起動してください。
-korean.LaunchFailed=WakeRipple을 시작할 수 없습니다. 시작 메뉴에서 열어 주세요.
-simplified.LaunchFailed=无法启动 WakeRipple。请从开始菜单打开。
-traditional.LaunchFailed=無法啟動 WakeRipple。請從開始功能表開啟。
-german.LaunchFailed=WakeRipple konnte nicht gestartet werden. Öffnen Sie die App über das Startmenü.
-french.LaunchFailed=Impossible de lancer WakeRipple. Ouvrez l’application depuis le menu Démarrer.
-spanish.LaunchFailed=No se pudo iniciar WakeRipple. Ábrelo desde el menú Inicio.
-brazilian.LaunchFailed=Não foi possível iniciar o WakeRipple. Abra o aplicativo pelo menu Iniciar.
 
 
 [Files]
-Source: "..\WakeRipple17.exe"; DestDir: "{app}"; DestName: "WakeRipple.exe"; Flags: ignoreversion
+Source: "..\WakeRipple21.exe"; DestDir: "{app}"; DestName: "WakeRipple.exe"; Flags: ignoreversion
 [Icons]
 Name: "{autoprograms}\WakeRipple"; Filename: "{app}\WakeRipple.exe"
 [Run]
 Filename: "{app}\WakeRipple.exe"; Description: "{cm:LaunchQuestion}"; Flags: postinstall nowait skipifsilent
+
+[Code]
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  Command: String;
+  Key: String;
+begin
+  Key := 'Software\Microsoft\Windows\CurrentVersion\Run';
+  if CurUninstallStep = usUninstall then
+    if RegQueryStringValue(HKCU, Key, 'TVSync', Command) then
+      if CompareText(Command, ExpandConstant('"{app}\WakeRipple.exe" /boot')) = 0 then
+        RegDeleteValue(HKCU, Key, 'TVSync');
+end;

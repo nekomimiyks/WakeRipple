@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Linq;
 using System.Windows.Forms;
@@ -23,26 +23,60 @@ partial class Sync {
   NameEntry e;
   return names.TryGetValue(address,out e)&&e.Display!=""?e.Display:L.T(44);
  }
+ bool damagedNames;
  void LoadNames(){
-  try{
-   if(!File.Exists(nameFile))return;
-   foreach(var line in File.ReadAllLines(nameFile)){
-    var parts=line.Split('\t');
-    if(parts.Length==3&&parts[0]!="")names[parts[0]]=new NameEntry{Original=parts[1],Alias=parts[2]};
+  foreach(string path in new[]{nameFile,nameFile+".bak"})try{
+   if(!File.Exists(path))continue;
+   if(path!=nameFile)damagedNames=true;
+   var rows=File.ReadAllLines(path);
+   if(rows.Length==1&&rows[0]=="#empty")return;
+   // Legacy releases wrote zero lines when the last alias was removed.
+   bool malformed=rows.Length==0&&path==nameFile&&devices.Count>0&&File.Exists(nameFile+".bak");
+   if(malformed){
+    var keys=new HashSet<string>(devices.Select(d=>d.pin));
+    malformed=File.ReadLines(nameFile+".bak").Select(line=>line.Split('\t')).Any(p=>(p.Length==4&&keys.Contains(p[3])||p.Length==3&&ByAddress(p[0])!=null)&&(p[1]!=""||p[2]!=""));
    }
-  }catch(IOException e){Log(e.Message);}catch(UnauthorizedAccessException e){Log(e.Message);}
+   if(malformed)damagedNames=true;
+   var prior=new HashSet<string>(names.Keys,StringComparer.OrdinalIgnoreCase);
+   foreach(var line in rows){
+    var parts=line.Split('\t');
+    if(parts.Length<3||parts.Length>4||parts[0]==""||parts.Length==4&&!ValidPin(parts[3])){malformed=damagedNames=true;continue;}
+    var tv=parts.Length==4?devices.FirstOrDefault(d=>d.pin==parts[3]):null;
+    if(parts.Length==4&&tv==null)continue;
+    string key=tv==null?parts[0]:tv.host;
+    if(!prior.Contains(key)&&(tv!=null||!names.ContainsKey(key)))names[key]=new NameEntry{Original=parts[1],Alias=parts[2]};
+   }
+   if(!malformed)return;
+  }catch(IOException e){damagedNames=true;Log(e.Message);}catch(UnauthorizedAccessException e){damagedNames=true;Log(e.Message);}
  }
  bool SaveNames(){
   try{
-   File.WriteAllLines(nameFile,names.Select(x=>Clean(x.Key)+"\t"+x.Value.Original+"\t"+x.Value.Alias));
-   return true;
+   WriteRows(nameFile,names.Select(x=>{
+    var tv=ByAddress(x.Key);
+    return Clean(x.Key)+"\t"+x.Value.Original+"\t"+x.Value.Alias+(tv==null?"":"\t"+tv.pin);
+   }).DefaultIfEmpty("#empty"),damagedNames);
+   damagedNames=false;RefreshCaption();return true;
   }catch(Exception e){Report(L.T(71)+e.Message);return false;}
+ }
+ readonly Dictionary<string,string> pendingNames=new Dictionary<string,string>(StringComparer.OrdinalIgnoreCase);
+ void ConfirmName(string address){
+  string original;
+  if(!pendingNames.TryGetValue(address,out original))return;
+  pendingNames.Remove(address);
+  var entry=Entry(address);
+  if(entry.Original!=original){entry.Original=original;SaveNames();RefreshNames();}
  }
  void Remember(Television[] items){
   bool dirty=false;
   foreach(var tv in items){
    var e=Entry(tv.Address);
    string original=Clean(tv.Name);
+   var registered=ByAddress(tv.Address);
+   if(registered!=null&&!registered.power.HasValue){
+    if(original!="")pendingNames[tv.Address]=original;
+    if(e.Alias!="")tv.Name=e.Alias;
+    continue;
+   }
    if(original!=""&&e.Original!=original){
     if(e.Original!=""&&ByAddress(tv.Address)==null)e.Alias="";
     e.Original=original;dirty=true;
@@ -55,7 +89,7 @@ partial class Sync {
  void RefreshNames(){
   string address=ip.Text.Trim();
   selectedName.Text=address==""?L.T(63):DisplayName(address);
-  rename.Enabled=!Busy()&&address!="";
+  rename.Enabled=!Busy()&&address!=""&&!UnknownAddress(address);
   RefreshStatus();
  }
  async void FindRegisteredName(){
@@ -64,15 +98,15 @@ partial class Sync {
    var found=await System.Threading.Tasks.Task.Run(()=>Discovery.Find());
    if(IsDisposed||finding)return;
    Remember(found);
-   if(nearby.Items.Count==0&&ip.Text.Trim()==address){
+   if(nearby.Items.Count==0&&SameAddress(ip.Text.Trim(),address)){
     nearby.Items.AddRange(found);
     nearby.SelectedIndex=Array.FindIndex(found,t=>t.Address==address);
    }
-  }catch(Exception e){Log(L.T(68)+e.GetBaseException().Message);}
+  }catch(Exception e){Log(L.T(68)+" "+e.GetBaseException().Message);}
  }
  void EditName(){
   string address=ip.Text.Trim();
-  if(address==""||Busy())return;
+  if(address==""||UnknownAddress(address)||Busy())return;
   var entry=Entry(address);
   using(var dialog=new Form{Text=L.T(69),Icon=tray.Icon,Font=Font,BackColor=System.Drawing.Color.White,
    ClientSize=new System.Drawing.Size(476,242),StartPosition=FormStartPosition.CenterParent,
@@ -92,7 +126,7 @@ partial class Sync {
    if(!SaveNames()){entry.Alias=old;return;}
    for(int i=0;i<nearby.Items.Count;i++){
     var tv=(Television)nearby.Items[i];
-    if(tv.Address!=address)continue;
+    if(!SameAddress(tv.Address,address))continue;
     tv.Name=DisplayName(address);nearby.Items[i]=tv;
    }
    RefreshNames();Report(L.T(70));

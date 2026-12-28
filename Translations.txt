@@ -1,4 +1,4 @@
-﻿  (連動なし)| (excluded)| (제외)| (已排除)| (已排除)| (aus)| (exclu)| (excluido)| (excluída)
+  (連動なし)| (excluded)| (제외)| (已排除)| (已排除)| (aus)| (exclu)| (excluido)| (excluída)
  に確認コードの表示を要求しました| • Code requested| 코드 요청됨| 已请求验证码| 已要求驗證碼| • Code angefordert| • Code demandé| • Código solicitado| • Código solicitado
  に接続中…| • Connecting…| 연결 중…| 正在连接…| 正在連線…| • Verbinden…| • Connexion…| • Conectando…| • Conectando…
  の| • | • | • | • | • | • | • | •
@@ -14,8 +14,8 @@
 ●  テレビは消えています|● TV in standby|● TV 대기 중|● 电视待机中|● 電視待機中|● TV im Standby|● TV en veille|● TV en espera|● TV em espera
 ☀\r\nテレビをつける|☀\r\nTurn TV on|☀\r\nTV 켜기|☀\r\n打开电视|☀\r\n開啟電視|☀\r\nTV einschalten|☀\r\nAllumer la TV|☀\r\nEncender TV|☀\r\nLigar TV
 ☾\r\nテレビを消す|☾\r\nTurn TV off|☾\r\nTV 끄기|☾\r\n关闭电视|☾\r\n關閉電視|☾\r\nTV ausschalten|☾\r\nÉteindre la TV|☾\r\nApagar TV|☾\r\nDesligar TV
-30秒テスト開始|30 s wake test / Stop|30초 복귀 테스트 / 중지|30 秒唤醒测试 / 停止|30 秒喚醒測試 / 停止|30-s-Wecktest / Stopp|Réveil à 30 s / Arrêter|Reactivar en 30 s / Parar|Reativar em 30 s / Parar
-30秒経過・再接続して復帰|30 s wake test / Stop|30초 복귀 테스트 / 중지|30 秒唤醒测试 / 停止|30 秒喚醒測試 / 停止|30-s-Wecktest / Stopp|Réveil à 30 s / Arrêter|Reactivar en 30 s / Parar|Reativar em 30 s / Parar
+30秒テスト開始|30 s wake test started|30초 복귀 테스트 시작|开始 30 秒唤醒测试|開始 30 秒喚醒測試|30-s-Wecktest gestartet|Test de réveil de 30 s lancé|Prueba de 30 s iniciada|Teste de 30 s iniciado
+30秒経過・再接続して復帰|30 s elapsed, reconnecting to wake TV|30초 경과, 다시 연결하여 켜기|30 秒后重新连接并唤醒|30 秒後重新連線並喚醒|Nach 30 s neu verbinden und einschalten|Reconnexion et réveil après 30 s|Reconexión y encendido tras 30 s|Reconectar e ligar após 30 s
 30秒復帰テスト／中止|30 s wake test / Stop|30초 복귀 테스트 / 중지|30 秒唤醒测试 / 停止|30 秒喚醒測試 / 停止|30-s-Wecktest / Stopp|Réveil à 30 s / Arrêter|Reactivar en 30 s / Parar|Reativar em 30 s / Parar
 3秒後に全画面を消灯します。テレビが消えたらマウスで復帰してください|All screens turn off in 3 s. Move the mouse once the TV sleeps.|3초 후 모든 화면이 꺼집니다. TV가 꺼지면 마우스를 움직이세요.|3 秒后所有屏幕关闭。电视待机后请移动鼠标。|3 秒後所有螢幕關閉。電視待機後請移動滑鼠。|Alle Bildschirme gehen in 3 s aus. Im Standby die Maus bewegen.|Écrans éteints dans 3 s. Bougez la souris après la mise en veille.|Las pantallas se apagarán en 3 s. Mueve el ratón después.|As telas desligam em 3 s. Mova o mouse após a TV entrar em espera.
 6桁のコードが必要です|Enter six characters.|6자리를 입력하세요.|请输入六位代码。|請輸入六位代碼。|Sechs Zeichen eingeben.|Saisissez six caractères.|Introduce seis caracteres.|Digite seis caracteres.
@@ -24,7 +24,7 @@ IPを手入力|Enter IP address|IP 직접 입력|手动输入 IP|手動輸入 IP
 PCとの自動連動　停止中|Auto sync paused|자동 연동 일시 정지|自动联动已暂停|自動連動已暫停|Automatik pausiert|Synchro en pause|Sincronización en pausa|Sincronização pausada
 PCとの自動連動　有効|Auto sync  |자동 연동  |自动联动  |自動連動  |Automatik  |Synchro auto  |Sincronización  |Sincronização
 PCのシャットダウン時|PC shuts down|PC 종료 시|电脑关机时|電腦關機時|PC fährt herunter|Arrêt du PC|Al apagar el PC|Ao desligar o PC
-PCのスリープ解除時|PC wakes up|PC 절전 해제 시|电脑唤醒时|電腦喚醒時|PC wacht auf|Réveil du PC|Al reactivar el PC|Ao reativar o PC
+ユーザー操作で復帰したとき|User wakes the PC|사용자가 PC를 깨울 때|用户唤醒电脑时|使用者喚醒電腦時|PC per Eingabe wecken|Réveil par l’utilisateur|El usuario reactiva el PC|O usuário reativa o PC
 PCのスリープ時|PC sleeps|PC 절전 시|电脑睡眠时|電腦睡眠時|PC im Energiesparmodus|Mise en veille du PC|Al suspender el PC|Ao suspender o PC
 PC画面が見えなくても入力できます。\r\n6桁入力すると自動的に認証されます。|Type even if the PC screen is hidden. The code is sent automatically after six characters.|PC 화면이 가려져도 입력할 수 있습니다. 6자리를 입력하면 자동 전송됩니다.|即使看不到电脑画面也可输入。输入六位后自动发送。|即使看不到電腦畫面也可輸入。輸入六位後自動傳送。|Auch bei verdecktem PC-Bild tippen. Nach sechs Zeichen wird der Code automatisch gesendet.|Même si l’écran du PC est masqué, saisissez les six caractères. L’envoi est automatique.|Aunque no veas el PC, escribe los seis caracteres. El código se enviará automáticamente.|Mesmo sem ver a tela do PC, digite os seis caracteres. O envio é automático.
 TVエラー|TV error|TV 오류|电视错误|電視錯誤|TV-Fehler|Erreur TV|Error de TV|Erro na TV
@@ -66,7 +66,7 @@ WakeRipple（停止中）|WakeRipple · Auto sync paused|WakeRipple · 자동 �
 テレビを登録してください|Pair a TV first|TV를 먼저 등록하세요|请先配对电视|請先配對電視|Zuerst TV koppeln|Associez une TV|Vincula un TV|Pareie uma TV
 テレビ名　／　|Name  |이름  |名称  |名稱  |Name  |Nom  |Nombre  |Nome
 テレビ名|Name|이름|名称|名稱|Name|Nom|Nombre|Nome
-テレビ名の取得: |Name  |이름  |名称  |名稱  |Name  |Nom  |Nombre  |Nome
+テレビ名の取得|Retrieving TV name|TV 이름 가져오기|获取电视名称|取得電視名稱|TV-Name abrufen|Récupération du nom de la TV|Obtener nombre del TV|Obter nome da TV
 テレビ名の変更|Rename TV|TV 이름 변경|重命名电视|重新命名電視|TV umbenennen|Renommer la TV|Renombrar TV|Renomear TV
 テレビ名を保存しました。|TV name saved.|TV 이름 저장됨|名称已保存。|名稱已儲存。|Name gespeichert.|Nom enregistré.|Nombre guardado.|Nome salvo.
 テレビ名を保存できませんでした。|Could not save name.|이름 저장 실패|名称保存失败。|無法儲存名稱。|Speichern fehlgeschlagen.|Échec de l’enregistrement.|No se pudo guardar.|Erro ao salvar.
@@ -75,7 +75,7 @@ WakeRipple（停止中）|WakeRipple · Auto sync paused|WakeRipple · 자동 �
 ネットワークで検索できません。手動入力も利用できます|Discovery unavailable. Enter the IP address.|검색할 수 없습니다. IP를 입력하세요.|搜索不可用，请输入 IP。|無法搜尋，請輸入 IP。|Suche nicht verfügbar. IP eingeben.|Recherche indisponible. Saisissez l’IP.|Búsqueda no disponible. Introduce la IP.|Busca indisponível. Digite o IP.
 ペアリング|Pair|페어링|配对|配對|Koppeln|Associer|Vincular|Parear
 ペアリングを中止しました|Pairing cancelled|페어링 취소됨|配对已取消|配對已取消|Kopplung abgebrochen|Association annulée|Vinculación cancelada|Pareamento cancelado
-ペアリング完了 |Pair  |페어링  |配对  |配對  |Koppeln  |Associer  |Vincular  |Parear
+ペアリング完了|Paired successfully|페어링 완료|配对成功|配對成功|Kopplung abgeschlossen|Association réussie|Vinculación completada|Pareamento concluído
 ペアリング拒否 |Pairing rejected |페어링 거부 |配对被拒绝 |配對遭拒 |Kopplung abgelehnt |Association refusée |Vinculación rechazada |Pareamento recusado
 ホーム|Home|홈|主页|首頁|Start|Accueil|Inicio|Início
 メモ帳で開く|Open in Notepad|메모장 열기|用记事本打开|用記事本開啟|Im Editor öffnen|Bloc-notes|Bloc de notas|Bloco de Notas
@@ -98,7 +98,7 @@ WakeRipple（停止中）|WakeRipple · Auto sync paused|WakeRipple · 자동 �
 見つかりません。テレビをオンにし、同じLANに接続して再検索してください。|No TVs found. Check the network and try again.|TV를 찾지 못했습니다. 네트워크를 확인하고 다시 검색하세요.|未找到电视，请检查网络后重试。|找不到電視，請檢查網路後重試。|Keine TVs gefunden. Netzwerk prüfen und erneut suchen.|Aucune TV. Vérifiez le réseau et réessayez.|No se encontró ningún TV. Comprueba la red.|Nenhuma TV encontrada. Verifique a rede.
 更新|Refresh|새로 고침|刷新|重新整理|Neu laden|Actualiser|Actualizar|Atualizar
 再ペアリング|Pair again|다시 페어링|重新配对|重新配對|Erneut koppeln|Réassocier|Volver a vincular|Parear novamente
-再検出 |Find TVs  |TV 검색  |搜索电视  |搜尋電視  |TVs suchen  |Chercher une TV  |Buscar TV  |Buscar TVs
+再検出|Rediscovery|다시 검색|重新检测|重新偵測|Erneute Suche|Nouvelle détection|Nueva detección|Nova detecção
 自動連動　|Auto sync  |자동 연동  |自动联动  |自動連動  |Automatik  |Synchro auto  |Sincronización  |Sincronização
 自動連動を一時停止|Pause auto sync|자동 연동 일시 정지|暂停自动联动|暫停自動連動|Automatik pausieren|Suspendre la synchro|Pausar sincronización|Pausar sincronização
 自動連動を一時停止しました|Auto sync paused.|자동 연동을 중지했습니다.|自动联动已暂停。|自動連動已暫停。|Automatik pausiert.|Synchro suspendue.|Sincronización en pausa.|Sincronização pausada.
@@ -121,18 +121,18 @@ WakeRipple（停止中）|WakeRipple · Auto sync paused|WakeRipple · 자동 �
 設定|Settings|설정|设置|設定|Einstellungen|Réglages|Ajustes|Ajustes
 設定を保存|Save settings|설정 저장|保存设置|儲存設定|Speichern|Enregistrer|Guardar|Salvar
 選択したテレビとペアリングしてください|Pair this TV first.|먼저 페어링하세요.|请先配对此电视。|請先配對此電視。|Zuerst koppeln.|Associez la TV.|Vincula el TV.|Pareie a TV.
-全画面消灯（連動対象すべて）|Screen off · all synced TVs|화면 끄기 · 모든 연동 TV|关闭屏幕（所有联动电视）|關閉螢幕（所有連動電視）|Alle Sync-TVs ausschalten|Éteindre les TV synchronisées|Apagar TV sincronizados|Desligar TVs sincronizadas
+全画面消灯（連動対象すべて）|Screens off · all synced TVs|화면 끄기 · 모든 연동 TV|关闭屏幕（所有联动电视）|關閉螢幕（所有連動電視）|PC-Bildschirme + Sync-TVs aus|Éteindre écrans PC et TV liées|Apagar pantallas y TV vinculados|Apagar telas e TVs vinculadas
 操作するテレビ|Selected TV|선택한 TV|当前电视|目前電視|Aktiver TV|TV sélectionnée|TV seleccionado|TV selecionada
 送信先 IP（手入力可）|IP address (editable)|IP 주소 직접 입력|IP 地址（可手动输入）|IP 位址（可手動輸入）|IP-Adresse (manuell)|Adresse IP (modifiable)|Dirección IP (editable)|Endereço IP (editável)
 送信先を選択|Select target|대상 선택|选择目标|選擇目標|Ziel wählen|Choisir la cible|Elegir destino|Escolher destino
 対応テレビを検索中…|Searching for TVs…|TV 검색 중…|正在搜索电视…|正在搜尋電視…|TV-Suche läuft…|Recherche de TV…|Buscando TV…|Buscando TVs…
-待機キー送信から30秒後に復帰|30 s wake test / Stop|30초 복귀 테스트 / 중지|30 秒唤醒测试 / 停止|30 秒喚醒測試 / 停止|30-s-Wecktest / Stopp|Réveil à 30 s / Arrêter|Reactivar en 30 s / Parar|Reativar em 30 s / Parar
+待機キー送信から30秒後に復帰|Wake 30 s after standby command|대기 명령 30초 후 켜기|发送待机命令 30 秒后唤醒|傳送待機指令 30 秒後喚醒|30 s nach Standby-Befehl einschalten|Réveil 30 s après la commande de veille|Encender 30 s después de la orden de espera|Ligar 30 s após o comando de espera
 中止（Esc）|Cancel (Esc)|취소 (Esc)|取消 (Esc)|取消 (Esc)|Abbruch (Esc)|Annuler (Esc)|Cancelar (Esc)|Cancelar (Esc)
-通知登録失敗|RegisterPowerSettingNotification failed|RegisterPowerSettingNotification failed|RegisterPowerSettingNotification failed|RegisterPowerSettingNotification failed|RegisterPowerSettingNotification failed|RegisterPowerSettingNotification failed|RegisterPowerSettingNotification failed|RegisterPowerSettingNotification failed
+画面の電源通知を登録できません。画面消灯と復帰の連動は使えません。|Display notifications unavailable. Screen off and wake sync are disabled.|화면 전원 알림을 등록할 수 없어 화면 꺼짐 및 복귀 연동을 사용할 수 없습니다.|无法注册屏幕电源通知，屏幕关闭和唤醒联动不可用。|無法註冊螢幕電源通知，無法連動螢幕關閉與喚醒。|Keine Bildschirmmeldungen. Die Synchronisierung beim Aus- und Einschalten des Bildschirms ist nicht verfügbar.|Notifications d’écran indisponibles. L’arrêt et le réveil de l’écran ne sont pas synchronisés.|No hay avisos de pantalla. No se sincronizarán el apagado y la reactivación de la pantalla.|Avisos da tela indisponíveis. O desligamento e a reativação da tela não serão sincronizados.
 電源変更を確認できません。再送は行いません|Power change unconfirmed. No retry.|전원 변경 미확인. 재전송하지 않습니다.|电源状态未确认，不再重试。|電源狀態未確認，不再重試。|Status unklar. Kein erneuter Versuch.|État inconnu. Pas de nouvel envoi.|Estado sin confirmar. No se reintentará.|Estado não confirmado. Sem reenvio.
 登録解除|Remove|등록 해제|移除|移除|Entfernen|Retirer|Eliminar|Remover
 登録済みのテレビです。音量と電源のテストができます。|Paired. You can test power and volume.|등록됨. 전원과 볼륨을 테스트할 수 있습니다.|已配对，可测试电源和音量。|已配對，可測試電源與音量。|Gekoppelt. Strom und Lautstärke testen.|TV associée. Testez le volume et la veille.|TV vinculado. Prueba el encendido y el volumen.|TV pareada. Teste energia e volume.
-登録証明書一致・IP更新 |IP address (editable)  |IP 주소 직접 입력  |IP 地址（可手动输入）  |IP 位址（可手動輸入）  |IP-Adresse (manuell)  |Adresse IP (modifiable)  |Dirección IP (editable)  |Endereço IP (editável)
+登録証明書一致・IP更新|Certificate matched, IP updated to|등록 인증서 일치, IP 갱신|证书匹配，已更新 IP|憑證相符，已更新 IP|Zertifikat stimmt überein, neue IP|Certificat reconnu, nouvelle IP|Certificado verificado, nueva IP|Certificado confirmado, novo IP
 登録先に戻す|Back to paired TV|등록된 TV로 돌아가기|返回已配对电视|返回已配對電視|Zum gekoppelten TV|Revenir à la TV associée|Volver al TV vinculado|Voltar à TV pareada
 動作テスト　|Tests  |테스트  |测试  |測試  |Tests  |Tests  |Pruebas  |Testes
 動作テスト|Tests|테스트|测试|測試|Tests|Tests|Pruebas|Testes
@@ -159,3 +159,8 @@ GitHubの公開アプリ|Public apps on GitHub|GitHub 공개 앱|GitHub 上的�
 Microsoft Storeの公開アプリ|Public apps on Microsoft Store|Microsoft Store 공개 앱|Microsoft Store 上的公开应用|Microsoft Store 上的公開應用程式|Öffentliche Apps im Microsoft Store|Applications publiques sur Microsoft Store|Aplicaciones públicas en Microsoft Store|Aplicativos públicos na Microsoft Store
 閉じる|Close|닫기|关闭|關閉|Schließen|Fermer|Cerrar|Fechar
 リンクを開けませんでした。|Could not open the link.|링크를 열 수 없습니다.|无法打开链接。|無法開啟連結。|Der Link konnte nicht geöffnet werden.|Impossible d’ouvrir le lien.|No se pudo abrir el enlace.|Não foi possível abrir o link.
+Windowsの設定 → アプリ → スタートアップ → WakeRipple|Windows Settings → Apps → Startup → WakeRipple|Windows 설정 → 앱 → 시작 프로그램 → WakeRipple|Windows 设置 → 应用 → 启动 → WakeRipple|Windows 設定 → 應用程式 → 啟動 → WakeRipple|Windows-Einstellungen → Apps → Autostart → WakeRipple|Paramètres Windows → Applications → Démarrage → WakeRipple|Configuración de Windows → Aplicaciones → Inicio → WakeRipple|Configurações do Windows → Aplicativos → Inicialização → WakeRipple
+設定を保存できませんでした。|Could not save settings.|설정을 저장할 수 없습니다.|无法保存设置。|無法儲存設定。|Einstellungen konnten nicht gespeichert werden.|Impossible d’enregistrer les paramètres.|No se pudo guardar la configuración.|Não foi possível salvar as configurações.
+認証情報を読み込めません。元のファイルを退避して再作成しますか？テレビとの再ペアリングが必要です。|Cannot read the pairing identity. Back it up and create a new one? You will need to pair your TVs again.|인증 정보를 읽을 수 없습니다. 백업 후 새로 만들까요? TV와 다시 페어링해야 합니다.|无法读取凭据。备份并重新创建？需要重新配对电视。|無法讀取認證資料。備份並重新建立？需要重新配對電視。|Identität nicht lesbar. Sichern und neu erstellen? Fernseher müssen neu gekoppelt werden.|Identité illisible. Sauvegarder et recréer ? Vous devrez à nouveau associer les téléviseurs.|No se puede leer la identidad. ¿Guardarla y crear otra? Deberá volver a vincular los televisores.|Não foi possível ler a identidade. Fazer backup e criar outra? Será necessário parear as TVs novamente.
+設定ファイルの破損を検出しました。登録内容を確認してください。|Damaged settings detected. Check your registered TVs.|설정이 손상되었습니다. 등록한 TV를 확인하세요.|设置文件已损坏，请检查已注册的电视。|設定檔已損壞，請檢查已註冊的電視。|Einstellungen beschädigt. Bitte Fernseher prüfen.|Paramètres endommagés. Vérifiez les téléviseurs enregistrés.|Ajustes dañados. Revise los televisores registrados.|Configurações danificadas. Verifique as TVs registradas.
+画面消灯テストを中止しました|Screen-off test cancelled.|화면 끄기 테스트 취소됨|已取消息屏测试|已取消關閉螢幕測試|Bildschirmtest abgebrochen.|Test d’écran annulé.|Prueba de pantalla cancelada.|Teste de tela cancelado.

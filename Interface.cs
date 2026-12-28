@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Drawing;
 using System.Windows.Forms;
@@ -45,16 +45,19 @@ partial class Sync {
  string info=pin==""?L.T(146):power==true?L.T(12):power==false?L.T(13):L.T(11);
  status.Text=info;status.ForeColor=power.HasValue?Color.SeaGreen:ink;
  compact.UseMnemonic=false;compact.Text=pin==""?info:DisplayName(host)+Environment.NewLine+info;
- homeAddress.Text=pin==""?"":"IP  "+host;
+ homeAddress.Text=pin==""?"":"IP  "+active.AddressLabel;
  registered.Text=pin==""?L.T(65):DisplayName(host);
  syncButton.Text=quickSync.Text=paused?L.T(104):L.T(102);
  syncState.Text=paused?L.T(23):L.T(24);
  syncButton.BackColor=quickSync.BackColor=paused?ink:blue;
  RefreshList();tray.Text=paused?L.T(34):"WakeRipple";}
- void Toggle(){paused=!paused;Cancel();Report(paused?L.T(103):L.T(105));}
+ void Toggle(){displayTestId++;paused=!paused;CancelAutomatic();Report(paused?L.T(103):L.T(105));}
  void OpenPage(int index){popup.Hide();Show();WindowState=FormWindowState.Normal;Page(index);Activate();}
  void Quit(){exit=true;Close();}
+ bool ignoreTrayClick;
+ int lastHidden=unchecked(Environment.TickCount-1000);
  void Quick(){
+ if(ignoreTrayClick){ignoreTrayClick=false;popup.Hide();return;}
  if(popup.Visible){popup.Hide();return;}
  RefreshStatus();
  var pos=Cursor.Position;var area=Screen.FromPoint(pos).WorkingArea;
@@ -70,16 +73,16 @@ partial class Sync {
  string[] labels={L.T(79),L.T(53),L.T(72),L.T(82)};
  for(int i=0;i<4;i++){
  int id=i;nav[i]=Btn(rail,labels[i],10,84+i*54,146,44,()=>Page(id));nav[i].FlatAppearance.BorderSize=0;}
- Title(rail,"Ver. 0.17",28,418,115,30,9);
+ Title(rail,"Ver. 0.21",28,418,115,30,9);
  for(int i=0;i<6;i++)pages[i]=Put(this,new Panel{Visible=false,BackColor=i==5?night:Color.White},i<4?166:0,0,i<4?554:720,470);
  pages[4].BringToFront();pages[5].BringToFront();
  Put(this,state,0,470,720,60);state.BackColor=pale;state.Padding=new Padding(18,0,16,0);state.TextAlign=ContentAlignment.MiddleLeft;
  var home=pages[0];
  Title(home,L.T(124),30,15,164,46,13,true);
  picker=Put(home,new ComboBox{DropDownStyle=ComboBoxStyle.DropDownList,DropDownWidth=430},197,23,324,34);
- picker.SelectionChangeCommitted+=(s,e)=>{if(picker.SelectedIndex>=0&&!Busy())Choose(devices[picker.SelectedIndex]);};
+ picker.SelectionChangeCommitted+=(s,e)=>{if(picker.SelectedIndex>=0&&!Busy())SelectDevice(devices[picker.SelectedIndex]);};
  linked=Put(home,new CheckBox{Text=L.T(39),AutoSize=true},30,321,360,30);
- linked.CheckedChanged+=(s,e)=>{if(!updating&&devices.Contains(active)){active.enabled=linked.Checked;active.Cancel();Save();RefreshList();}};
+ linked.CheckedChanged+=(s,e)=>{if(!updating&&devices.Contains(active)){active.enabled=linked.Checked;if(Save())active.CancelAutomatic();else active.enabled=!linked.Checked;RefreshList();}};
  Btn(home,L.T(132),398,321,124,40,Forget);
  var card=Put(home,new Panel{BackColor=pale},30,82,492,115);
  Art(card,"logo",20,17,80,80);
@@ -104,7 +107,7 @@ partial class Sync {
  rename=Btn(tv,L.T(148),380,129,148,37,EditName);
  Put(tv,discoveryInfo,24,171,504,45);
  pairBtn=Btn(tv,L.T(75),24,219,246,38,()=>Connect(true),true);
- Btn(tv,L.T(135),282,219,246,38,()=>{if(!Busy()){ip.Text=host;if(pin!="")Connect(false);}});
+ Btn(tv,L.T(135),282,219,246,38,()=>{if(!Busy()){ip.Text=active.Address;if(pin!="")Connect(false);}});
  targetLabel=Title(tv,L.T(137),24,260,504,36,11,true);
 
  probeBtn=Btn(tv,L.T(116),24,299,157,42,()=>Probe(false));
@@ -115,10 +118,13 @@ partial class Sync {
  Btn(tv,L.T(123),24,403,246,42,()=>ForTarget(DisplayTest)),
  Btn(tv,L.T(18),282,403,246,42,()=>ForTarget(TestWake))};
  nearby.SelectedIndexChanged+=(s,e)=>{var item=nearby.SelectedItem as Television;if(item!=null)ip.Text=item.Address;};
+ nearby.SelectionChangeCommitted+=(s,e)=>{var item=nearby.SelectedItem as Television;if(item!=null)SelectDevice(ByAddress(item.Address));};
+ ip.KeyDown+=(s,e)=>{if(e.KeyCode==Keys.Enter){SelectDevice(ByAddress(ip.Text.Trim()));e.SuppressKeyPress=true;}};
  ip.TextChanged+=(s,e)=>{
- var registeredDevice=ByAddress(ip.Text.Trim());if(registeredDevice!=null)active=registeredDevice;
+ if(state.Text==L.T(19))Report(L.T(165));
+ displayTestId++;
  var selected=nearby.SelectedItem as Television;
- if(selected!=null&&selected.Address!=ip.Text.Trim())nearby.SelectedIndex=-1;
+ if(selected!=null&&!SameAddress(selected.Address,ip.Text.Trim()))nearby.SelectedIndex=-1;
  UpdateTarget();};
  var settings=pages[2];
  Title(settings,L.T(72),24,6,290,42,17,true);
@@ -160,7 +166,7 @@ partial class Sync {
  VisibleChanged+=(s,e)=>sweep.Enabled=Visible&&page==5;
  Btn(scan,L.T(22),252,381,216,48,()=>{Page(1);ip.Focus();});
  popup=new Form{FormBorderStyle=FormBorderStyle.None,ShowInTaskbar=false,StartPosition=FormStartPosition.Manual,TopMost=true,Font=Font,BackColor=pale,ForeColor=ink,ClientSize=new Size(326,304)};
- popup.Deactivate+=(s,e)=>popup.Hide();
+ popup.Deactivate+=(s,e)=>{lastHidden=Environment.TickCount;popup.Hide();};
  compact=Title(popup,"",15,12,296,43,10,true);compact.TextAlign=ContentAlignment.MiddleCenter;
  Btn(popup,L.T(14),14,62,144,100,()=>Request(true,L.T(107),0,true)).Font=new Font(FontFace,11,FontStyle.Bold);
  Btn(popup,L.T(15),168,62,144,100,()=>Request(false,L.T(106),0,true)).Font=new Font(FontFace,11,FontStyle.Bold);
@@ -175,6 +181,7 @@ partial class Sync {
  var toggleMenu=menu.Items.Add(L.T(102),null,(s,e)=>Toggle());menu.Opening+=(s,e)=>toggleMenu.Text=syncButton.Text;
  menu.Items.Add(L.T(82),null,(s,e)=>OpenPage(3));
  menu.Items.Add(L.T(108),null,(s,e)=>Quit());
+ tray.MouseDown+=(s,e)=>{ignoreTrayClick=popup.Visible||unchecked((uint)(Environment.TickCount-lastHidden))<180;};
  tray.MouseClick+=(s,e)=>{if(e.Button==MouseButtons.Left)Quick();};
  tray.DoubleClick+=(s,e)=>OpenPage(pin==""?4:0);
  Disposed+=(s,e)=>{sweep.Dispose();popup.Dispose();menu.Dispose();};
@@ -184,11 +191,11 @@ partial class Sync {
  Button[] controls;
  Label targetLabel;
  bool Busy(){return probing||pairing;}
- bool RegisteredTarget(){return pin!=""&&host!=""&&ip.Text.Trim()==host;}
+ bool RegisteredTarget(){return (pin!=""&&host!=""&&SameAddress(ip.Text.Trim(),host))||ByAddress(ip.Text.Trim())!=null;}
  void UpdateTarget(){
  string address=ip.Text.Trim();
- bool registered=RegisteredTarget(),ready=!Busy()&&address!="";
- RefreshNames();ip.Enabled=nearby.Enabled=searchBtn.Enabled=!Busy();
+ bool registered=RegisteredTarget(),ready=!Busy()&&address!=""&&!UnknownAddress(address)&&!address.Any(char.IsControl);
+ RefreshNames();picker.Enabled=!Busy();ip.Enabled=nearby.Enabled=searchBtn.Enabled=!Busy();
 
  pairBtn.Enabled=probeBtn.Enabled=signalBtn.Enabled=ready;
  pairBtn.Text=registered?L.T(99):L.T(75);
@@ -200,7 +207,7 @@ partial class Sync {
  }
  void ForTarget(Action action){
  if(!RegisteredTarget()||Busy()){Report(L.T(122));return;}
- action();}
+ SelectDevice(ByAddress(ip.Text.Trim()));action();}
  async void Probe(bool identify){
  string address=ip.Text.Trim();
  if(Busy()||address=="")return;
@@ -237,7 +244,11 @@ partial class Sync {
  if(nearby.SelectedIndex!=-1||!RegisteredTarget())throw new Exception("manual");
  pin=host=ip.Text="";
  }
- void ChangeVolume(bool up){if(power!=true){Report(L.T(51));return;}
- try{current.Volume(up);Report(up?L.T(87):L.T(86));}catch(Exception ex){Report(ex.Message);}}
- void OpenLog(){Log(L.T(83));System.Diagnostics.Process.Start("notepad.exe","\""+log+"\"");}
+ async void ChangeVolume(bool up){
+ if(power!=true||current==null){Report(L.T(51));return;}
+ var link=current;
+ try{await Task.Run(()=>link.Volume(up));if(!IsDisposed&&current==link)Report(up?L.T(87):L.T(86));}
+ catch(Exception ex){if(!IsDisposed&&current==link)Report(ex.Message);}
+ }
+ void OpenLog(){Log(L.T(83));try{System.Diagnostics.Process.Start("notepad.exe","\""+log+"\"");}catch(Exception err){Report(err.Message);}}
 }

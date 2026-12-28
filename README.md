@@ -8,7 +8,7 @@ Windowsの画面が消えるとテレビも待機状態になり、マウスや�
 
 ## 入手方法
 
-GitHub Releases → `WakeRipple-0.17.0-Setup.exe`
+[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -20,10 +20,12 @@ Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 2. ペアリングを開始し、テレビに確認コードを表示したまま、PCのキーボードで6桁を入力します。
 3. テレビごとに自動連動の対象にするかを選び、消灯・復帰の条件と待ち時間を設定して保存します。
 
+自動連動を一時停止しても、手動の電源操作と30秒復帰テストは続きます。
+
 ![使い方](docs/ja/devices.png)
 
 ![WakeRipple](docs/ja/sync.png)
 
-## 最新バージョン 0.17.0
+## 最新バージョン 0.21.0
 
-9言語に対応し、連動設定とバージョン情報の表示を見直しました。
+スリープ復帰時の電源連動と、複数のテレビのIPアドレスが変わったときの再接続を改善しました。設定が破損した場合はバックアップからの復旧を試みます。

@@ -8,7 +8,7 @@ La TV se met en veille et se réveille en même temps que l’écran du PC.
 
 ## Installation
 
-GitHub Releases → `WakeRipple-0.17.0-Setup.exe`
+[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -20,10 +20,12 @@ Le réveil dépend du modèle et des paramètres réseau en veille.
 2. Lancez l’association. Gardez le code affiché sur la TV et saisissez les six caractères sur le clavier du PC.
 3. Choisissez les TV à synchroniser, réglez les déclencheurs et le délai, puis enregistrez.
 
+Suspendre la synchronisation automatique n’interrompt ni les commandes manuelles ni le test de réveil de 30 secondes.
+
 ![Utilisation](devices.png)
 
 ![WakeRipple](sync.png)
 
-## Dernière version 0.17.0
+## Dernière version 0.21.0
 
-Neuf langues disponibles et écrans de synchronisation et d’informations remaniés.
+La synchronisation au réveil du PC et la reconnexion après un changement d’adresse IP de plusieurs téléviseurs ont été améliorées. Si les réglages sont endommagés, WakeRipple tente de les restaurer à partir d’une sauvegarde.

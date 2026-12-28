@@ -3,6 +3,7 @@ $ErrorActionPreference='Stop'
 Set-Location $PSScriptRoot
 $stage="dist\preview-$([guid]::NewGuid())"
 New-Item -Type Directory "$stage\Assets" | Out-Null
+try{
 & .\build.ps1
 & $Iscc /Q installer\WakeRipple.iss
 if($LASTEXITCODE){throw 'Setup failed'}
@@ -11,16 +12,19 @@ $metadata="$env:WINDIR\System32\WinMetadata"
 if($LASTEXITCODE){throw 'MSIX build failed'}
 Copy-Item store\AppxManifest.xml $stage
 $img=[Drawing.Image]::FromFile("$PSScriptRoot\WakeRipple.png")
+try{
 foreach($n in 44,150,50){
  $name=if($n -eq 50){'StoreLogo'}else{"Square$($n)x$($n)Logo"}
  $bmp=[Drawing.Bitmap]::new($img,$n,$n)
- $bmp.Save("$PSScriptRoot\$stage\Assets\$name.png",[Drawing.Imaging.ImageFormat]::Png)
- $bmp.Dispose()
+ try{$bmp.Save("$PSScriptRoot\$stage\Assets\$name.png",[Drawing.Imaging.ImageFormat]::Png)
+ }finally{$bmp.Dispose()}
 }
-$img.Dispose()
+}finally{$img.Dispose()}
 & $MakeAppx pack /d $stage /p dist\WakeRipple-preview.msix /o
 if($LASTEXITCODE){throw 'MSIX pack failed'}
+}finally{
 $resolved=(Resolve-Path -LiteralPath $stage).Path
 if($resolved -eq (Join-Path $PSScriptRoot $stage) -and $stage -match '^dist[\\]preview-[0-9a-f-]{36}$'){
  Remove-Item -LiteralPath $resolved -Recurse -Force
+}
 }

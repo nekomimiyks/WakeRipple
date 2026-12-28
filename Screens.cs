@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Drawing;
 using System.Windows.Forms;
 using System.IO;
@@ -8,7 +8,7 @@ partial class Sync {
   Application.EnableVisualStyles();
   dir=Path.Combine(Path.GetTempPath(),"WakeRipple-"+Guid.NewGuid().ToString("N"));
   Directory.CreateDirectory(dir);file=Path.Combine(dir,"settings");log=Path.Combine(dir,"log");
-  using(var f=new Sync(false,true)){
+  try{using(var f=new Sync(false,true)){
    f.Opacity=0;f.Show();f.sweep.Stop();
    var tv=new Device(f){host="192.0.2.10",pin="demo",power=true};
    f.devices.Add(tv);f.devices.Add(new Device(f){host="192.0.2.11",pin="demo2",power=false});
@@ -29,6 +29,9 @@ partial class Sync {
      }
     }
    }
+  }}finally{
+   foreach(var path in new[]{file,log,Path.Combine(dir,"identity")})File.Delete(path);
+   Directory.Delete(dir);
   }
  }
  void Inspect(Control parent){

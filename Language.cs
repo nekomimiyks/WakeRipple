@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Drawing;
 using System.Linq;
@@ -42,22 +42,34 @@ partial class Sync {
    if(c is Button||c is Label||c is CheckBox){
     var size=c.Font.Size;var style=c.Font.Style;
     bindings.Add(()=>{
-     c.Font=new Font(FontFace,size,style);
+     c.Font=UiFont(size,style);
      Fit(c,size,style);
     });
    }
   }
  }
- static void Fit(Control c,float size,FontStyle style){
+ readonly Dictionary<Tuple<string,float,FontStyle>,Font> languageFonts=new Dictionary<Tuple<string,float,FontStyle>,Font>();
+ Font UiFont(float size,FontStyle style){
+  var key=Tuple.Create(FontFace,size,style);Font font;
+  if(!languageFonts.TryGetValue(key,out font))languageFonts[key]=font=new Font(FontFace,size,style);
+  return font;
+ }
+ void Fit(Control c,float size,FontStyle style){
   if(c.AutoSize||c.Text=="")return;
   int width=c.Width-(c is Button?16:5);
   while(size>9){
    var measured=TextRenderer.MeasureText(c.Text,c.Font,new Size(Math.Max(1,width),1000),TextFormatFlags.WordBreak|TextFormatFlags.NoPrefix);
    if(measured.Height<=c.Height-4&&measured.Width<=width)break;
-   size-=0.5f;c.Font=new Font(FontFace,size,style);
+   size-=0.5f;c.Font=UiFont(size,style);
   }
  }
+ static int SavedLanguage(){
+  try{int id=Array.IndexOf(L.codes,File.ReadAllText(file+".language").Trim());if(id>=0)return id;}
+  catch(IOException){}catch(UnauthorizedAccessException){}
+  return L.Resolve(CultureInfo.CurrentUICulture.Name);
+ }
  void SetupLanguage(){
+  Disposed+=(s,e)=>{foreach(var font in languageFonts.Values)font.Dispose();languageFonts.Clear();cert.Dispose();};
   ClientSize=new Size(900,588);
   popup.ClientSize=new Size(400,304);
   BindLayout(this,1.25);BindLayout(popup,400.0/326);
@@ -78,15 +90,16 @@ partial class Sync {
   language.Items.Add("Auto");language.Items.AddRange(L.languages);language.BringToFront();
   language.SelectionChangeCommitted+=(s,e)=>SetLanguage(language.SelectedIndex,true);
   string code="";
-  try{if(File.Exists(file+".language"))code=File.ReadAllText(file+".language").Trim();}catch(IOException){}
+  try{if(File.Exists(file+".language"))code=File.ReadAllText(file+".language").Trim();}catch(IOException){}catch(UnauthorizedAccessException){}
   SetLanguage(Array.IndexOf(L.codes,code)+1,false);
  }
+ void RefreshCaption(){Text=L.T(30)+(damagedSettings||damagedNames?" ⚠ "+L.T(164):"");}
  void SetLanguage(int choice,bool save){
   L.lang=choice==0?L.Resolve(CultureInfo.CurrentUICulture.Name):choice-1;
   SuspendLayout();
   language.Items[0]=L.T(150)+" (Windows)";language.SelectedIndex=choice;
   foreach(var bind in bindings)bind();
-  Text=L.T(30);about.Text=L.T(151)+"  ·  "+VersionText;
+  RefreshCaption();about.Text=L.T(151)+"  ·  "+VersionText;
   UpdateTarget();RefreshStatus();
   state.Text=pin==""?L.T(56):DisplayName(host)+"   "+status.Text;
   ResumeLayout(true);
