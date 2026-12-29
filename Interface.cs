@@ -12,6 +12,7 @@ partial class Sync {
  Button[] nav=new Button[4];
  Label syncState,status,compact,registered;
  Button syncButton,quickSync;
+ readonly ToolStripMenuItem monitoringMenu=new ToolStripMenuItem();
  Form popup;
  System.Windows.Forms.Timer sweep=new System.Windows.Forms.Timer{Interval=40};
  int angle,page;
@@ -47,10 +48,11 @@ partial class Sync {
  compact.UseMnemonic=false;compact.Text=pin==""?info:DisplayName(host)+Environment.NewLine+info;
  homeAddress.Text=pin==""?"":"IP  "+active.AddressLabel;
  registered.Text=pin==""?L.T(65):DisplayName(host);
+ monitoringMenu.Text=paused?L.T(173):L.T(172);
  syncButton.Text=quickSync.Text=paused?L.T(104):L.T(102);
  syncState.Text=paused?L.T(23):L.T(24);
  syncButton.BackColor=quickSync.BackColor=paused?ink:blue;
- RefreshList();tray.Text=paused?L.T(34):"WakeRipple";}
+ RefreshList();tray.Text=paused?L.T(34):L.T(30);}
  void Toggle(){displayTestId++;paused=!paused;CancelAutomatic();Report(paused?L.T(103):L.T(105));}
  void OpenPage(int index){popup.Hide();Show();WindowState=FormWindowState.Normal;Page(index);Activate();}
  void Quit(){exit=true;Close();}
@@ -69,11 +71,13 @@ partial class Sync {
  ClientSize=new Size(720,530);
  rail=Put(this,new Panel{BackColor=Color.FromArgb(245,249,255)},0,0,166,470);
  Art(rail,"logo",13,19,36,36);
- Title(rail,"WakeRipple",50,18,115,38,12,true);
+ Title(rail,"WakeRipple",50,15,115,38,12,true);
+ var feature=Title(rail,"",8,48,153,34,8);
+ bindings.Add(()=>feature.Text=L.T(30).Substring("WakeRipple – ".Length));
  string[] labels={L.T(79),L.T(53),L.T(72),L.T(82)};
  for(int i=0;i<4;i++){
  int id=i;nav[i]=Btn(rail,labels[i],10,84+i*54,146,44,()=>Page(id));nav[i].FlatAppearance.BorderSize=0;}
- Title(rail,"Ver. 0.21",28,418,115,30,9);
+ Title(rail,"Ver. 0.23",28,418,115,30,9);
  for(int i=0;i<6;i++)pages[i]=Put(this,new Panel{Visible=false,BackColor=i==5?night:Color.White},i<4?166:0,0,i<4?554:720,470);
  pages[4].BringToFront();pages[5].BringToFront();
  Put(this,state,0,470,720,60);state.BackColor=pale;state.Padding=new Padding(18,0,16,0);state.TextAlign=ContentAlignment.MiddleLeft;
@@ -89,6 +93,7 @@ partial class Sync {
  registered=Title(card,"",118,4,360,42,16,true);registered.UseMnemonic=false;
  homeAddress=Title(card,"",120,46,355,26,10);
  status=Title(card,"",120,72,355,35,11,true);
+ hdmiButton=Btn(home,"HDMI",284,207,238,39,EditHdmi);
  Title(home,L.T(50),30,210,230,34,12,true);
  Btn(home,L.T(57),30,252,238,60,()=>Request(true,L.T(107),0,true),true);
  Btn(home,L.T(62),284,252,238,60,()=>Request(false,L.T(106),0,true));
@@ -175,10 +180,13 @@ partial class Sync {
  Btn(popup,L.T(108),168,238,144,48,Quit);
  var menu=new ContextMenuStrip();tray.ContextMenuStrip=menu;
  menu.Items.Add(L.T(33),null,(s,e)=>OpenPage(pin==""?4:0));
+ monitoringMenu.Click+=(s,e)=>Toggle();
+ menu.Items.Add(monitoringMenu);
+ menu.Items.Add(new ToolStripSeparator());
  menu.Items.Add(L.T(58),null,(s,e)=>{OpenPage(1);SearchTV();});
  menu.Items.Add(L.T(57),null,(s,e)=>Request(true,L.T(107),0,true));
  menu.Items.Add(L.T(62),null,(s,e)=>Request(false,L.T(106),0,true));
- var toggleMenu=menu.Items.Add(L.T(102),null,(s,e)=>Toggle());menu.Opening+=(s,e)=>toggleMenu.Text=syncButton.Text;
+ menu.Items.Add(new ToolStripSeparator());
  menu.Items.Add(L.T(82),null,(s,e)=>OpenPage(3));
  menu.Items.Add(L.T(108),null,(s,e)=>Quit());
  tray.MouseDown+=(s,e)=>{ignoreTrayClick=popup.Visible||unchecked((uint)(Environment.TickCount-lastHidden))<180;};

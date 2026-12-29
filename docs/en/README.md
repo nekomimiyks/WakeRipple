@@ -1,4 +1,4 @@
-# WakeRipple
+# WakeRipple – Automatic TV Power Sync
 
 [日本語](../../README.md) · **English** · [한국어](../../docs/ko/README.md) · [简体中文](../../docs/zh-Hans/README.md) · [繁體中文](../../docs/zh-Hant/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Español](../../docs/es/README.md) · [Português (Brasil)](../../docs/pt-BR/README.md)
 
@@ -8,7 +8,9 @@ Put your TV on standby when Windows turns off the display and wake it with your 
 
 ## Get the app
 
-[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
+The GitHub installer creates a desktop shortcut only on the first installation.
+
+[WakeRipple-0.23.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.23.0/WakeRipple-0.23.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -26,6 +28,6 @@ Pausing automatic sync leaves manual power commands and the 30-second wake test 
 
 ![WakeRipple](sync.png)
 
-## Latest version 0.21.0
+## Latest version 0.23.0
 
-Improved power sync after sleep and reconnection when multiple TVs change IP addresses. WakeRipple now tries to restore damaged settings from a backup.
+The app name now describes its function in your language. The GitHub installer creates a desktop shortcut only on first install. Updates leave deleted shortcuts removed.

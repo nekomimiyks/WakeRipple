@@ -1,3 +1,4 @@
+param([string]$OutputPath = "WakeRipple23.exe")
 $ErrorActionPreference = 'Stop'
 Set-Location $PSScriptRoot
 Add-Type -AssemblyName System.Drawing
@@ -44,5 +45,5 @@ try {
         if ($out) { $out.Dispose() } elseif ($iconStream) { $iconStream.Dispose() }
     } finally { $source.Dispose() }
 }
-& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /codepage:65001 /r:System.Security.dll /win32icon:WakeRipple.ico /out:WakeRipple21.exe /resource:Translations.txt,translations /resource:hero.png,hero /resource:radar.png,radar /resource:WakeRipple.png,logo Sync.cs Discovery.cs Interface.cs Names.cs Devices.cs Language.cs
+& "$env:SystemRoot\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /target:winexe /codepage:65001 /r:System.Security.dll /win32icon:WakeRipple.ico "/out:$OutputPath" /resource:Translations.txt,translations /resource:hero.png,hero /resource:radar.png,radar /resource:WakeRipple.png,logo Sync.cs Discovery.cs Interface.cs Names.cs Devices.cs TvInput.cs Language.cs
 if ($LASTEXITCODE) { throw 'Build failed' }

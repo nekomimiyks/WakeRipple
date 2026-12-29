@@ -1,4 +1,4 @@
-# WakeRipple
+# WakeRipple – Liga e desliga automático da TV
 
 [日本語](../../README.md) · [English](../../docs/en/README.md) · [한국어](../../docs/ko/README.md) · [简体中文](../../docs/zh-Hans/README.md) · [繁體中文](../../docs/zh-Hant/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Español](../../docs/es/README.md) · **Português (Brasil)**
 
@@ -8,7 +8,9 @@ A TV entra em espera e é reativada junto com a tela do PC.
 
 ## Instalação
 
-[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
+A versão do GitHub só cria um atalho na área de trabalho na primeira instalação.
+
+[WakeRipple-0.23.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.23.0/WakeRipple-0.23.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -26,6 +28,6 @@ Pausar a sincronização automática não interrompe os comandos manuais nem o t
 
 ![WakeRipple](sync.png)
 
-## Versão mais recente 0.21.0
+## Versão mais recente 0.23.0
 
-Melhoramos a sincronização ao reativar o PC e a reconexão quando várias TVs mudam de endereço IP. Se as configurações forem danificadas, o WakeRipple tentará restaurá-las a partir de um backup.
+O nome do aplicativo indica sua função no seu idioma. A versão do GitHub cria um atalho na área de trabalho apenas na primeira instalação.

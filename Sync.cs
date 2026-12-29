@@ -17,9 +17,9 @@ using System.Collections.Generic;
 [assembly:System.Reflection.AssemblyTitle("WakeRipple")]
 [assembly:System.Reflection.AssemblyProduct("WakeRipple")]
 [assembly:System.Reflection.AssemblyDescription("ウェイクリップル - テレビの電源連動")]
-[assembly:System.Reflection.AssemblyVersion("0.21.0.0")]
-[assembly:System.Reflection.AssemblyFileVersion("0.21.0.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("0.21.0")]
+[assembly:System.Reflection.AssemblyVersion("0.23.0.0")]
+[assembly:System.Reflection.AssemblyFileVersion("0.23.0.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("0.23.0")]
 [assembly:System.Reflection.AssemblyCompany("nekomimiyks")]
 [assembly:System.Reflection.AssemblyCopyright("Copyright © 2026 nekomimiyks")]
 class Link:IDisposable {
@@ -120,19 +120,20 @@ partial class Sync:Form {
    string path=Path.Combine(dir,"identity");
    if(!File.Exists(path))throw;
    L.lang=SavedLanguage();
-   if(MessageBox.Show(L.T(163),"WakeRipple",MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return null;
+   if(MessageBox.Show(L.T(163),L.T(30),MessageBoxButtons.YesNo,MessageBoxIcon.Warning,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return null;
    string backup=path+"."+Guid.NewGuid().ToString("N")+".bak";
    File.Move(path,backup);
    try{return Cert();}catch{if(!File.Exists(path))File.Move(backup,path);throw;}
   }
  }
- NotifyIcon tray=new NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath),Text="WakeRipple"};
+ NotifyIcon tray=new NotifyIcon{Icon=System.Drawing.Icon.ExtractAssociatedIcon(Application.ExecutablePath),Text=L.T(30)};
  TextBox ip=new TextBox{Text="",Width=170};
  Label state=new Label{Width=430,Height=60,Text=L.T(56)};
  NumericUpDown delay=new NumericUpDown{Maximum=120,Value=3,Width=65};
  CheckBox[] options=new[]{L.T(88),L.T(89),L.T(35),L.T(27),L.T(26),L.T(25),L.T(41)}.Select(x=>new CheckBox{Text=x,AutoSize=true}).ToArray();
 
 
+ // Monitoring is paused only for the lifetime of this instance.
  bool paused,exit;
 
  Guid display=new Guid("2B84C20E-AD23-4DDF-93DB-05FFBD7EFCA5");
@@ -197,12 +198,16 @@ partial class Sync:Form {
     if(d.current.latest==2&&d.write!=null&&d.write.Status==TaskStatus.RanToCompletion)d.ConfirmOn();
     else Log(d.AddressLabel+" OFF skipped: ON unconfirmed");
    }
+   var checks=devices.Where(d=>!paused&&savedFlags[index]=='1'&&d.enabled&&!d.testing&&d.hdmi>0&&d.current!=null&&d.power==true)
+    .ToDictionary(d=>d,d=>d.CheckInput(false));
+   Task.WaitAll(checks.Values.ToArray(),Math.Max(0,900-(int)timer.ElapsedMilliseconds));
+   foreach(var item in checks)if(item.Value.Status==TaskStatus.RanToCompletion)item.Key.exitPort=item.Value.Result;
    Event(index,false);
    // Wait only for socket writes. Their UI continuations need the message loop.
    var writes=devices.Select(d=>d.write).Where(t=>t!=null&&!t.IsCompleted).ToArray();
    if(!Task.WaitAll(writes,Math.Max(0,1200-(int)timer.ElapsedMilliseconds)))Log("Power send timeout");
   }catch(AggregateException e){Log(e.GetBaseException().Message);}
-  finally{exiting=false;}
+  finally{foreach(var d in devices)d.exitPort=0;exiting=false;}
  }
  void Shutdown(){
   if(closed)return;
@@ -355,8 +360,8 @@ partial class Sync:Form {
 #endif
  options[6].Checked=startupEnabled;
  savedFlags=savedFlags.Substring(0,6)+(startupEnabled?"1":"0");
- if(token==IntPtr.Zero){Log(L.T(130));tray.ShowBalloonTip(10000,"WakeRipple",L.T(130),ToolTipIcon.Warning);}
- if(damagedSettings||damagedNames){Report(L.T(164));tray.ShowBalloonTip(10000,"WakeRipple",L.T(164),ToolTipIcon.Warning);RefreshCaption();}
+ if(token==IntPtr.Zero){Log(L.T(130));tray.ShowBalloonTip(10000,L.T(30),L.T(130),ToolTipIcon.Warning);}
+ if(damagedSettings||damagedNames){Report(L.T(164));tray.ShowBalloonTip(10000,L.T(30),L.T(164),ToolTipIcon.Warning);RefreshCaption();}
  if(pin==""){await Task.Delay(3000);if(!IsDisposed&&page==4&&Visible&&!language.DroppedDown)SearchTV();}else{foreach(var d in devices)d.Connect();FindRegisteredName();if(boot){Hide();Event(2,true);}}};
  FormClosing+=(s,e)=>{if(!exit&&e.CloseReason==CloseReason.UserClosing){e.Cancel=true;Hide();return;}
  if(e.CloseReason!=CloseReason.WindowsShutDown)Shutdown();};
@@ -366,8 +371,11 @@ partial class Sync:Form {
   dir=Path.Combine(Path.GetTempPath(),"WakeRipple-test-"+Guid.NewGuid().ToString("N"));
   log=Path.Combine(dir,"events.log");
  }
+#if STORE_BUILD
+ bool firstLaunch=args.Length==0&&!Directory.Exists(dir);
+#endif
  Directory.CreateDirectory(dir);
- if(args.Contains("/test")){try{file=Path.Combine(dir,"unused-test-settings");Discovery.Test();Link.Test();using(var c=Cert()){if(!c.HasPrivateKey)throw new Exception();}
+ if(args.Contains("/test")){try{file=Path.Combine(dir,"unused-test-settings");TvInput.Test();Discovery.Test();Link.Test();using(var c=Cert()){if(!c.HasPrivateKey)throw new Exception();}
  Application.EnableVisualStyles();
  using(var f=new Sync(false)){
  var hwnd=f.Handle;for(int j=0;j<6;j++)f.Page(j);for(int k=1;k<=9;k++)f.SetLanguage(k,false);f.Toggle();f.Toggle();f.TestSelection();
@@ -398,5 +406,8 @@ partial class Sync:Form {
  return;}
  bool first;using(var mutex=new Mutex(true,"Local\\TVSync55C745",out first)){
  L.lang=SavedLanguage();if(!first){MessageBox.Show(L.T(32));return;}
- Application.EnableVisualStyles();try{using(var identity=LoadIdentity()){if(identity!=null){L.lang=0;Application.Run(new Sync(args.Contains("/boot"),false,identity));}}}catch(Exception ex){MessageBox.Show(ex.GetBaseException().Message,"WakeRipple");}}}
+#if STORE_BUILD
+ StoreShortcut.Offer(firstLaunch);
+#endif
+ Application.EnableVisualStyles();try{using(var identity=LoadIdentity()){if(identity!=null){L.lang=0;Application.Run(new Sync(args.Contains("/boot"),false,identity));}}}catch(Exception ex){MessageBox.Show(ex.GetBaseException().Message,L.T(30));}}}
 }

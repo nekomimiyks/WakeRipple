@@ -99,7 +99,7 @@ partial class Sync {
   SuspendLayout();
   language.Items[0]=L.T(150)+" (Windows)";language.SelectedIndex=choice;
   foreach(var bind in bindings)bind();
-  RefreshCaption();about.Text=L.T(151)+"  ·  "+VersionText;
+  RefreshCaption();tray.Text=paused?L.T(34):L.T(30);about.Text=L.T(151)+"  ·  "+VersionText;
   UpdateTarget();RefreshStatus();
   state.Text=pin==""?L.T(56):DisplayName(host)+"   "+status.Text;
   ResumeLayout(true);
@@ -108,7 +108,7 @@ partial class Sync {
  void About(){
   using(var d=new Form{Text=L.T(151),Icon=tray.Icon,ClientSize=new Size(508,320),BackColor=Color.White,ForeColor=ink,Font=new Font(FontFace,10),StartPosition=FormStartPosition.CenterParent,FormBorderStyle=FormBorderStyle.FixedDialog,MaximizeBox=false,MinimizeBox=false}){
    Art(d,"logo",24,24,64,64);
-   Title(d,"WakeRipple",105,18,360,40,18,true);
+   Title(d,L.T(30),105,8,385,54,11,true);
    Title(d,string.Format(L.T(152),VersionText),106,63,360,28);
    Title(d,"Copyright © 2026 nekomimiyks",30,104,450,34);
    string[] links={"https://github.com/nekomimiyks","https://apps.microsoft.com/search/publisher?name=nekomimiyks"};

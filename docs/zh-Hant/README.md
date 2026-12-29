@@ -1,4 +1,4 @@
-# WakeRipple
+# WakeRipple – 電視電源自動連動
 
 [日本語](../../README.md) · [English](../../docs/en/README.md) · [한국어](../../docs/ko/README.md) · [简体中文](../../docs/zh-Hans/README.md) · **繁體中文** · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Español](../../docs/es/README.md) · [Português (Brasil)](../../docs/pt-BR/README.md)
 
@@ -8,7 +8,9 @@ Windows 螢幕關閉時讓電視進入待機模式，喚醒螢幕時自動開啟
 
 ## 取得應用程式
 
-[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
+GitHub 版只在首次安裝時建立桌面捷徑。
+
+[WakeRipple-0.23.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.23.0/WakeRipple-0.23.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -26,6 +28,6 @@ Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
 ![WakeRipple](sync.png)
 
-## 最新版本 0.21.0
+## 最新版本 0.23.0
 
-改善電腦從睡眠喚醒時的電源連動，以及多台電視變更 IP 位址後的重新連線。設定損毀時，應用程式會嘗試從備份還原。
+應用程式名稱現在包含本地化功能說明。GitHub 版只在首次安裝時建立桌面捷徑，更新時不會還原已刪除的捷徑。

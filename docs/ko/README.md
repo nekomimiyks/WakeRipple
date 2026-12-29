@@ -1,4 +1,4 @@
-# WakeRipple
+# WakeRipple – TV 전원 자동 연동
 
 [日本語](../../README.md) · [English](../../docs/en/README.md) · **한국어** · [简体中文](../../docs/zh-Hans/README.md) · [繁體中文](../../docs/zh-Hant/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · [Español](../../docs/es/README.md) · [Português (Brasil)](../../docs/pt-BR/README.md)
 
@@ -8,7 +8,9 @@ Windows 화면이 꺼지면 TV도 대기 모드로 전환되고 화면이 켜지
 
 ## 설치 방법
 
-[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
+GitHub 버전은 처음 설치할 때만 바탕 화면 바로 가기를 만듭니다.
+
+[WakeRipple-0.23.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.23.0/WakeRipple-0.23.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -26,6 +28,6 @@ TV 모델과 대기 중 네트워크 설정에 따라 전원 켜기가 지원되
 
 ![WakeRipple](sync.png)
 
-## 최신 버전 0.21.0
+## 최신 버전 0.23.0
 
-절전 모드 해제 시 전원 연동과 여러 TV의 IP 주소가 바뀐 후의 재연결을 개선했습니다. 설정이 손상되면 백업에서 복구를 시도합니다.
+앱 이름에 한국어 기능 설명을 추가했습니다. GitHub 버전은 처음 설치할 때만 바탕 화면 바로 가기를 만듭니다.

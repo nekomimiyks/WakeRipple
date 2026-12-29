@@ -1,4 +1,4 @@
-# WakeRipple
+# WakeRipple – Encendido y apagado automático del TV
 
 [日本語](../../README.md) · [English](../../docs/en/README.md) · [한국어](../../docs/ko/README.md) · [简体中文](../../docs/zh-Hans/README.md) · [繁體中文](../../docs/zh-Hant/README.md) · [Deutsch](../../docs/de/README.md) · [Français](../../docs/fr/README.md) · **Español** · [Português (Brasil)](../../docs/pt-BR/README.md)
 
@@ -8,7 +8,9 @@ El televisor entra en reposo y se activa junto con la pantalla del PC.
 
 ## Instalación
 
-[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
+La versión de GitHub solo crea un acceso directo en el escritorio en la primera instalación.
+
+[WakeRipple-0.23.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.23.0/WakeRipple-0.23.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -26,6 +28,6 @@ Pausar la sincronización automática no interrumpe los comandos manuales ni la 
 
 ![WakeRipple](sync.png)
 
-## Última versión 0.21.0
+## Última versión 0.23.0
 
-Mejoramos la sincronización al reactivar el PC y la reconexión cuando varios televisores cambian de dirección IP. Si se daña la configuración, WakeRipple intenta restaurarla desde una copia de seguridad.
+El nombre de la aplicación incluye su función en tu idioma. La versión de GitHub solo crea un acceso directo en el escritorio en la primera instalación.

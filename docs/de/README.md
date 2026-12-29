@@ -1,4 +1,4 @@
-# WakeRipple
+# WakeRipple – TV automatisch ein- und ausschalten
 
 [日本語](../../README.md) · [English](../../docs/en/README.md) · [한국어](../../docs/ko/README.md) · [简体中文](../../docs/zh-Hans/README.md) · [繁體中文](../../docs/zh-Hant/README.md) · **Deutsch** · [Français](../../docs/fr/README.md) · [Español](../../docs/es/README.md) · [Português (Brasil)](../../docs/pt-BR/README.md)
 
@@ -8,7 +8,9 @@ Der Fernseher geht mit dem Windows-Bildschirm in Standby und wacht mit ihm auf.
 
 ## Installation
 
-[WakeRipple-0.21.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.21.0/WakeRipple-0.21.0-Setup.exe)
+Die GitHub-Version erstellt nur bei der Erstinstallation eine Desktopverknüpfung.
+
+[WakeRipple-0.23.0-Setup.exe](https://github.com/nekomimiyks/WakeRipple/releases/download/v0.23.0/WakeRipple-0.23.0-Setup.exe)
 
 Windows 10/11 · Google TV / Android TV (Android TV Remote Service)
 
@@ -26,6 +28,6 @@ Manuelle Befehle und der 30-Sekunden-Wecktest laufen auch dann weiter, wenn Sie 
 
 ![WakeRipple](sync.png)
 
-## Neueste Version 0.21.0
+## Neueste Version 0.23.0
 
-Die Synchronisierung nach dem Ruhezustand und die Wiederverbindung bei geänderten IP-Adressen mehrerer Fernseher wurden verbessert. Bei beschädigten Einstellungen versucht WakeRipple, eine Sicherung wiederherzustellen.
+Der App-Name beschreibt die Funktion in Ihrer Sprache. Die GitHub-Version erstellt nur bei der Erstinstallation eine Desktopverknüpfung.

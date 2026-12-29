@@ -69,6 +69,8 @@ partial class Sync {
     picker.Items.Clear();picker.Items.AddRange(rows);
    }
    picker.SelectedIndex=devices.IndexOf(active);
+   hdmiButton.Enabled=!Busy()&&devices.Contains(active);
+   hdmiButton.Text=active.hdmi>0?"PC · HDMI "+active.hdmi:"HDMI …";
    linked.Enabled=!Busy()&&devices.Contains(active);
    linked.Checked=devices.Contains(active)&&active.enabled;
    syncState.Text=paused?L.T(23):L.T(101)+devices.Count(d=>d.enabled)+" / "+devices.Count+L.T(6);
@@ -105,7 +107,7 @@ partial class Sync {
   string flags=apply?ReadFlags():savedFlags;
   int seconds=apply?(int)delay.Value:savedDelay;
   var rows=new List<string>{host,pin,seconds+"\t"+devices.Count,flags};
-  foreach(var d in devices)rows.Add(d.host+"\t"+d.pin+"\t"+(d.enabled?"1":"0"));
+  foreach(var d in devices)rows.Add(d.host+"\t"+d.pin+"\t"+(d.enabled?"1":"0")+(d.hdmi==0?"":"\t"+d.hdmi));
   WriteRows(file,rows,damagedSettings);if(apply)CommitOptions();damagedSettings=false;RefreshCaption();return true;
   }catch(Exception e){Report(L.T(162)+" "+e.Message);return false;}
  }
@@ -118,7 +120,7 @@ partial class Sync {
  bool damagedSettings;
  static bool ValidRecord(string line){
   var parts=line.Split('\t');
-  return parts.Length==3&&parts[0]!=""&&ValidPin(parts[1])&&(parts[2]=="0"||parts[2]=="1");
+  return (parts.Length==3||parts.Length==4&&parts[3].Length==1&&parts[3][0]>='1'&&parts[3][0]<='9')&&parts[0]!=""&&ValidPin(parts[1])&&(parts[2]=="0"||parts[2]=="1");
  }
  static bool ValidDevices(string[] rows){
   var metadata=rows[2].Split('\t');
@@ -169,8 +171,8 @@ partial class Sync {
   if(a.Length<4||a[3].Length!=7)return;
   foreach(var line in a.Skip(4)){
    var data=line.Split('\t');
-   if(data.Length==3&&data[0]!=""&&ValidPin(data[1])&&(data[2]=="0"||data[2]=="1")&&ByAddress(data[0])==null&&!devices.Any(d=>d.pin==data[1]))
-    devices.Add(new Device(this){host=data[0],pin=data[1],enabled=data[2]=="1"});
+   if(ValidRecord(line)&&ByAddress(data[0])==null&&!devices.Any(d=>d.pin==data[1]))
+    devices.Add(new Device(this){host=data[0],pin=data[1],enabled=data[2]=="1",hdmi=data.Length==4?int.Parse(data[3]):0});
   }
   if(devices.Count==0&&a[0]!=""&&ValidPin(a[1]))
    devices.Add(new Device(this){host=a[0],pin=a[1],enabled=a.Length==4&&!a[2].Contains("\t")});
@@ -275,11 +277,43 @@ partial class Sync {
    devices.Add(b);
    using(var first=new SimulatedLink())using(var second=new SimulatedLink()){
     a.current=first;b.current=second;a.power=b.power=true;
+    a.hdmi=1;a.exitPort=2;exiting=true;
+    try{
+     a.Request(false,"other HDMI");
+     a.exitPort=0;a.Request(false,"unknown HDMI");
+     a.power=false;a.Request(true,"manual standby");
+     if(first.hits!=0||a.want.HasValue||a.write!=null)throw new Exception("HDMI guard");
+     using(var testLink=new SimulatedLink()){
+      a.current=testLink;a.power=true;a.exitPort=1;a.Request(false,"PC HDMI");a.write.Wait();
+      a.Status(false);a.Request(true,"auto wake");a.write.Wait();
+      if(testLink.hits!=2)throw new Exception("HDMI wake");
+      a.Status(true);a.ResetInput();a.current=first;a.write=null;
+     }
+    }finally{a.hdmi=a.exitPort=0;exiting=false;}
     options[0].Checked=false;delay.Value=42;Save();
     if(File.ReadAllLines(file)[3][0]!='1'||savedDelay!=0)throw new Exception("unsaved changes leaked");
     Event(0,false,100);Save(true);Pump();
     if(first.hits!=0||second.hits!=0)throw new Exception("disabled event fired");
     options[0].Checked=true;delay.Value=0;CommitOptions();
+    Event(0,false,100);
+    if(tray.ContextMenuStrip.Items[1]!=monitoringMenu||paused||monitoringMenu.Text!=L.T(172))throw new Exception("tray menu");
+    monitoringMenu.PerformClick();
+    if(!paused||monitoringMenu.Text!=L.T(173)||tray.Text!=L.T(34))throw new Exception("tray pause");
+    Event(0,false);FinishPowerEvent(3);FinishPowerEvent(5);Pump();
+    if(first.hits!=0||second.hits!=0||a.want.HasValue||b.want.HasValue)throw new Exception("paused automatic power");
+    int languageChoice=language.SelectedIndex;
+    for(int k=1;k<=L.codes.Length;k++){
+     SetLanguage(k,false);
+     if(monitoringMenu.Text!=L.T(173)||syncButton.Text!=L.T(104))throw new Exception("localized resume");
+    }
+    if(!Save())throw new Exception("save paused");
+    using(var next=new Sync(true,true)){
+     if(next.paused||next.monitoringMenu.Text!=L.T(172)||next.devices.Count!=2)throw new Exception("restart paused");
+     next.tray.Dispose();
+    }
+    SetLanguage(languageChoice,false);
+    monitoringMenu.PerformClick();
+    if(paused||monitoringMenu.Text!=L.T(172)||tray.Text!=L.T(30))throw new Exception("tray resume");
     Event(0,false);Choose(b);Pump(()=>first.hits>=1&&second.hits>=1);
     if(first.hits!=1||second.hits!=1)throw new Exception("broadcast");
     a.Status(false);b.Status(false);
@@ -358,9 +392,9 @@ partial class Sync {
     if(!ApplyMoves(new Dictionary<Device,string>{{a,ha},{b,hb}}))throw new Exception("offline recovery");
     SelectDevice(a);if(File.ReadAllLines(file)[0]!=ha)throw new Exception("selection persistence");
     SelectDevice(b);
-    Entry(b.host).Alias="寝室";SaveNames();Save();Save();devices.Clear();names.Clear();
+    a.hdmi=1;b.hdmi=4;Entry(b.host).Alias="寝室";SaveNames();Save();Save();devices.Clear();names.Clear();
     LoadDevices(File.ReadAllLines(file));LoadNames();
-    if(devices.Count!=2||active.enabled||active.host!=b.host||DisplayName(host)!="寝室"||devices[0].pin!=a.pin)throw new Exception("reload");
+    if(devices.Count!=2||devices[0].hdmi!=1||active.hdmi!=4||active.enabled||active.host!=b.host||DisplayName(host)!="寝室"||devices[0].pin!=a.pin)throw new Exception("reload");
     devices.Clear();var truncated=File.ReadAllLines(file).Take(4).ToArray();
     LoadDevices(truncated);
     if(devices.Count!=1||active.enabled)throw new Exception("unsafe header recovery");
@@ -409,6 +443,13 @@ partial class Sync {
   public string Address {get{return UnknownAddress(host)?"":host;}}
   public string AddressLabel {get{return UnknownAddress(host)?L.T(145):host;}}
   public bool enabled=true,testing;
+  public int hdmi,exitPort;
+  bool wakeAllowed,awaitingStandby;
+  public void ResetInput(){CancelAutomatic();wakeAllowed=awaitingStandby=false;}
+  public Task<int> CheckInput(bool reconnect){
+   string address=Address;
+   return Task.Run(()=>TvInput.Read(address,reconnect));
+  }
   public Link current;
   public int revision;
   public volatile int generation;
@@ -430,6 +471,8 @@ partial class Sync {
   }
   public void Close(){generation++;Cancel();power=null;transition=null;transitionId++;if(current!=null)current.Dispose();current=null;}
   public void Status(bool on){
+   if(on)wakeAllowed=false;
+   else if(awaitingStandby&&transition==false){wakeAllowed=true;awaitingStandby=false;}
    power=on;
    app.ConfirmName(host);
    if(transition==on){transition=null;transitionId++;}
@@ -438,7 +481,7 @@ partial class Sync {
   async void ExpireTransition(int id){
    await Task.Delay(5000);
    if(id!=transitionId)return;
-   transition=null;
+   transition=null;awaitingStandby=false;
    if(want.HasValue||!power.HasValue){power=null;Connect();}
   }
   public static int DiscoveryDelay(int attempt){return Math.Min(60,10<<Math.Min(3,attempt))*1000;}
@@ -547,12 +590,22 @@ partial class Sync {
  bool target=want.Value;
  var link=current;int rid=revision;
  if(!exiting)await Task.Delay(350);
+ if(rid!=revision||current!=link||!power.HasValue||want!=target)return;
+ if(hdmi>0&&automaticTarget.HasValue&&!target){
+  if(power==false&&link.latest!=2){Cancel();Report(L.T(55));return;}
+  int port=exiting?exitPort:await CheckInput(true);
+  if(rid!=revision||current!=link||want!=target)return;
+  if(port!=hdmi){Cancel();Report(L.T(171));return;}
+ }
  // A replacement connection can satisfy the same request. Only one callback may claim it.
  lock(sendGate){
   if(rid!=revision||current!=link||!power.HasValue||want!=target)return;
   int latest=link.latest;
   if(latest!=0)power=latest==2;
   if(power==target){Cancel();Report(target?L.T(54):L.T(55));return;}
+  if(hdmi>0&&automaticTarget.HasValue&&target&&!wakeAllowed){Cancel();Log(host+" auto wake skipped");return;}
+  wakeAllowed=false;
+  awaitingStandby=hdmi>0&&automaticTarget.HasValue&&!target;
   want=null;
  }
  try{
@@ -564,7 +617,7 @@ partial class Sync {
   if(testing&&!target)WakeLater(rid);
   if(power!=target){Report(target?L.T(45):L.T(46));CheckReply(rid,target);}
  }catch(Exception ex){
-  if(link==current){transition=null;transitionId++;}
+  if(link==current){awaitingStandby=false;transition=null;transitionId++;}
   if(rid==revision){Cancel();Report(ex.Message);}
   if(link==current)link.Dispose();
  }
